@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Counter Component</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        .counter-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .counter-display {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .counter-buttons button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .counter-buttons button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div id="app-root" class="counter-container">
+        <h2>Simple Counter</h2>
+        <!-- This element will display the counter value, similar to Angular's interpolation -->
+        <div class="counter-display" id="counterValue">0</div>
+        <div class="counter-buttons">
+            <!-- These buttons will trigger methods, similar to Angular's event binding -->
+            <button id="decrementBtn">Decrement</button>
+            <button id="incrementBtn">Increment</button>
+        </div>
+    </div>
+
+    <script>
+        // A simple JavaScript class to encapsulate counter logic,
+        // mimicking an Angular component's state and behavior.
+        class CounterComponent {
+            constructor(initialValue = 0) {
+                this.count = initialValue;
+                this.counterValueElement = document.getElementById('counterValue');
+                this.incrementButton = document.getElementById('incrementBtn');
+                this.decrementButton = document.getElementById('decrementBtn');
+
+                // Initial render
+                this.render();
+
+                // Event binding: Attach methods to DOM events.
+                // In Angular, this is done declaratively in the template (e.g., (click)="increment()").
+                this.incrementButton.addEventListener('click', () => this.increment());
+                this.decrementButton.addEventListener('click', () => this.decrement());
+            }
+
+            // Method to update the count and re-render the display.
+            // Similar to how Angular detects changes and updates the view.
+            increment() {
+                this.count++;
+                this.render(); // Re-render the view after state change
+            }
+
+            decrement() {
+                this.count--;
+                this.render(); // Re-render the view after state change
+            }
+
+            // Method to update the DOM based on the current state.
+            // This simulates Angular's data binding (interpolation) where component data
+            // is automatically reflected in the template.
+            render() {
+                if (this.counterValueElement) {
+                    this.counterValueElement.textContent = this.count;
+                }
+            }
+        }
+
+        // Initialize the component when the DOM is ready.
+        // In a real Angular app, components are bootstrapped by the framework.
+        document.addEventListener('DOMContentLoaded', () => {
+            new CounterComponent(0);
+        });
+    </script>
+</body>
+</html>
